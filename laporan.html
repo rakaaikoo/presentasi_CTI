@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Laporan Lengkap — Dampak AI/LLM terhadap Kesehatan Mental Developer Open Source</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="document.css">
+</head>
+<body class="doc-body">
+
+<div class="doc-topbar">
+  <div class="brand">~/pjbl<span class="sep">/</span>laporan-lengkap.md</div>
+  <div style="display:flex; align-items:center; gap:10px;">
+    <button class="toc-toggle" id="tocToggle">Daftar Isi</button>
+    <a class="back-link" href="index.html">&#8592; Kembali ke Presentasi</a>
+  </div>
+</div>
+
+<div class="doc-wrap">
+
+  <!-- ================= TOC ================= -->
+  <nav class="toc" id="toc">
+    <div class="toc-title">Daftar Isi</div>
+    <a href="#kata-pengantar">Kata Pengantar</a>
+    <a href="#bab1">BAB I &mdash; Pendahuluan</a>
+    <a class="sub" href="#s1-1">1.1 Latar Belakang</a>
+    <a class="sub" href="#s1-2">1.2 Rumusan Masalah</a>
+    <a class="sub" href="#s1-3">1.3 Tujuan Perencanaan PjBL</a>
+    <a class="sub" href="#s1-4">1.4 Batasan Masalah</a>
+    <a href="#bab2">BAB II &mdash; Tinjauan Pustaka</a>
+    <a class="sub" href="#s2-1">2.1 Project Based Learning</a>
+    <a class="sub" href="#s2-2">2.2 Large Language Model</a>
+    <a class="sub" href="#s2-3">2.3 Kesehatan Mental Kerja</a>
+    <a class="sub" href="#s2-4">2.4 LLM dalam Keamanan OSS</a>
+    <a class="sub" href="#s2-5">2.5 Kajian Kasus curl &amp; Kernel Linux</a>
+    <a href="#bab3">BAB III &mdash; Metode Perencanaan</a>
+    <a href="#bab4">BAB IV &mdash; Hasil dan Pembahasan</a>
+    <a class="sub" href="#s4-1">4.1 Gambaran Umum Fenomena</a>
+    <a class="sub" href="#s4-2">4.2 Volume &amp; Kualitas Laporan</a>
+    <a class="sub" href="#s4-3">4.3 Dampak Beban Kerja</a>
+    <a class="sub" href="#s4-4">4.4 Indikasi Kesehatan Mental</a>
+    <a class="sub" href="#s4-5">4.5 Respons &amp; Mitigasi</a>
+    <a href="#bab5">BAB V &mdash; Penutup</a>
+    <a class="sub" href="#s5-1">5.1 Simpulan</a>
+    <a class="sub" href="#s5-2">5.2 Saran</a>
+    <a href="#pustaka">Daftar Pustaka</a>
+    <a href="#lampiran">Lampiran</a>
+  </nav>
+
+  <!-- ================= ARTICLE ================= -->
+  <article class="doc-article">
+
+    <div class="doc-hero">
+      <div class="kicker">Laporan Project Based Learning &middot; Lengkap</div>
+      <h1>Dampak Penggunaan Teknologi AI/LLM terhadap Kesehatan Mental Developer Proyek Open Source</h1>
+      <div class="meta">
+        Mata Kuliah: Cybersecurity dan Threat Intelligence<br>
+        Program Studi Teknik Informatika &middot; Fakultas Teknologi Informasi<br>
+        Universitas Teknologi Digital Indonesia &middot; 2026<br>
+        Dosen Pengampu: Yudhi Kusnanto, S.T., M.T.
+      </div>
+    </div>
+
+    <!-- KATA PENGANTAR -->
+    <section class="doc-section" id="kata-pengantar" data-toc-target>
+      <h2>Kata Pengantar</h2>
+      <p>Puji syukur penulis panjatkan kehadirat Tuhan Yang Maha Esa atas segala rahmat dan karunia-Nya sehingga laporan Project Based Learning (PjBL) dengan judul &ldquo;Dampak Penggunaan Teknologi AI/LLM terhadap Kesehatan Mental Developer Proyek Open Source&rdquo; ini dapat diselesaikan dengan baik.</p>
+      <p>Laporan ini disusun sebagai salah satu syarat pemenuhan tugas mata kuliah berbasis Project Based Learning di Program Studi Teknik Informatika, Fakultas Teknologi Informasi, Universitas Teknologi Digital Indonesia. Topik yang diangkat membahas fenomena meningkatnya laporan kerentanan keamanan yang dihasilkan dengan bantuan large language model (LLM) pada proyek perangkat lunak sumber terbuka (open source), serta bagaimana fenomena tersebut berdampak pada beban kerja dan kondisi psikologis para pengelola (maintainer) proyek.</p>
+      <p>Penulis menyampaikan terima kasih kepada Dosen Pengampu mata kuliah yang telah memberikan bimbingan, arahan, dan masukan selama proses penyusunan proyek ini; kepada rekan-rekan satu kelompok atas kerja sama dalam pengumpulan data, diskusi, dan penulisan laporan; serta kepada komunitas LWN.net yang laporannya menjadi sumber data utama dalam kajian ini.</p>
+      <p>Penulis menyadari bahwa laporan ini masih memiliki keterbatasan dan kekurangan. Oleh karena itu, kritik dan saran yang membangun sangat diharapkan demi penyempurnaan laporan ini maupun pengembangan kajian sejenis di masa mendatang.</p>
+    </section>
+
+    <!-- BAB I -->
+    <section class="doc-section" id="bab1" data-toc-target>
+      <h2>BAB I &mdash; Pendahuluan</h2>
+
+      <div class="doc-subsection" id="s1-1" data-toc-target>
+        <h3>1.1 Latar Belakang</h3>
+        <p>Perangkat lunak sumber terbuka (open source) merupakan fondasi penting bagi ekosistem teknologi informasi global, mulai dari sistem operasi, perpustakaan jaringan, hingga infrastruktur cloud. Keberlangsungan proyek-proyek tersebut sangat bergantung pada kontribusi sukarela dari sejumlah kecil maintainer yang bertanggung jawab menjaga kualitas, keamanan, dan kestabilan kode. Dalam beberapa waktu terakhir, kemajuan pesat teknologi kecerdasan buatan generatif, khususnya large language model (LLM), telah mengubah lanskap kerja para maintainer tersebut secara signifikan.</p>
+        <p>LLM modern kini mampu menganalisis basis kode berskala besar dan menemukan celah keamanan nyata tanpa memerlukan banyak pengaturan khusus, sebagaimana dilaporkan oleh berbagai pihak di komunitas perangkat lunak bebas. Kemampuan ini pada satu sisi membawa manfaat besar karena mempercepat penemuan kerentanan yang sebelumnya sulit dideteksi. Namun pada sisi lain, kemampuan tersebut turut memicu lonjakan volume laporan keamanan yang harus ditinjau secara manual oleh manusia, karena LLM masih dapat menghasilkan kesimpulan yang keliru sehingga setiap laporan tetap memerlukan verifikasi oleh pakar keamanan.</p>
+        <p>Fenomena ini tampak jelas pada proyek curl, sebuah pustaka transfer data yang digunakan secara luas di berbagai perangkat di seluruh dunia. Daniel Stenberg, selaku maintainer utama curl, secara terbuka menyampaikan bahwa timnya menghadapi tekanan kerja yang belum pernah dialami sebelumnya akibat membanjirnya laporan kerentanan bermutu tinggi yang dihasilkan dengan bantuan LLM. Ia menekankan bahwa tekanan tersebut bersifat mental, karena tim merasa memiliki tanggung jawab moral untuk menindaklanjuti setiap laporan yang valid, meskipun jumlahnya jauh melampaui kapasitas kerja normal.</p>
+        <p>Fenomena serupa juga terjadi pada proyek kernel Linux, di mana jumlah pengungkapan Common Vulnerabilities and Exposures (CVE) meningkat tajam dalam beberapa bulan terakhir, sebagian besar didorong oleh penggunaan LLM untuk pemindaian kerentanan berskala besar. Peningkatan volume laporan yang harus ditriase, diverifikasi, dan ditindaklanjuti oleh tim keamanan menimbulkan pertanyaan penting mengenai keberlanjutan beban kerja dan kesejahteraan psikologis para pengembang, terutama mereka yang bekerja secara sukarela atau dengan sumber daya terbatas.</p>
+        <p>Berdasarkan latar belakang tersebut, laporan Project Based Learning ini disusun untuk mengkaji secara lebih mendalam bagaimana penggunaan teknologi AI/LLM dalam konteks keamanan perangkat lunak open source berdampak terhadap kesehatan mental developer, dengan menjadikan laporan-laporan yang dipublikasikan oleh LWN.net sebagai bahan kajian utama.</p>
+      </div>
+
+      <div class="doc-subsection" id="s1-2" data-toc-target>
+        <h3>1.2 Rumusan Masalah</h3>
+        <p>Berdasarkan latar belakang di atas, rumusan masalah dalam Tugas Project Based Learning ini adalah sebagai berikut.</p>
+        <ol class="num-list">
+          <li>Bagaimana perkembangan penggunaan teknologi AI/LLM dalam mendeteksi kerentanan keamanan pada proyek perangkat lunak open source?</li>
+          <li>Bagaimana peningkatan volume dan kualitas laporan keamanan berbasis LLM memengaruhi beban kerja maintainer proyek open source?</li>
+          <li>Indikasi dampak psikologis apa saja yang muncul pada developer sebagai akibat dari tekanan kerja tersebut?</li>
+          <li>Upaya mitigasi apa yang telah atau dapat dilakukan oleh komunitas open source untuk mengelola dampak tersebut?</li>
+        </ol>
+      </div>
+
+      <div class="doc-subsection" id="s1-3" data-toc-target>
+        <h3>1.3 Tujuan Perencanaan Project Based Learning</h3>
+        <p>Tujuan dari penyusunan Tugas Project Based Learning ini adalah sebagai berikut.</p>
+        <ol class="num-list">
+          <li>Menganalisis perkembangan penggunaan teknologi AI/LLM dalam proses deteksi kerentanan keamanan pada proyek open source berdasarkan data dan laporan yang dipublikasikan.</li>
+          <li>Mengidentifikasi pola peningkatan beban kerja maintainer akibat lonjakan laporan keamanan berbasis LLM.</li>
+          <li>Mengidentifikasi indikasi dampak terhadap kesehatan mental developer berdasarkan pernyataan langsung para maintainer dan diskusi komunitas.</li>
+          <li>Merumuskan saran atau langkah mitigasi yang dapat diterapkan untuk menjaga keberlanjutan kerja dan kesejahteraan psikologis developer open source.</li>
+        </ol>
+      </div>
+
+      <div class="doc-subsection" id="s1-4" data-toc-target>
+        <h3>1.4 Batasan Masalah</h3>
+        <p>Agar pembahasan tetap fokus dan terarah, Tugas Project Based Learning ini dibatasi pada hal-hal berikut.</p>
+        <ol class="num-list">
+          <li>Kajian difokuskan pada fenomena penggunaan LLM untuk deteksi kerentanan keamanan pada proyek open source, dengan studi kasus utama proyek curl dan kernel Linux.</li>
+          <li>Sumber data utama yang digunakan adalah artikel &ldquo;Stenberg: The pressure&rdquo; dan &ldquo;A flood of useful security reports&rdquo; yang dipublikasikan oleh LWN.net, beserta diskusi komunitas yang menyertainya.</li>
+          <li>Analisis dampak terhadap kesehatan mental bersifat deskriptif-kualitatif berdasarkan pernyataan publik para maintainer dan tidak melibatkan wawancara atau instrumen psikometri langsung terhadap subjek penelitian.</li>
+          <li>Laporan ini tidak membahas aspek teknis mendalam mengenai arsitektur LLM maupun metode eksploitasi kerentanan perangkat lunak.</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- BAB II -->
+    <section class="doc-section" id="bab2" data-toc-target>
+      <h2>BAB II &mdash; Tinjauan Pustaka</h2>
+
+      <div class="doc-subsection" id="s2-1" data-toc-target>
+        <h3>2.1 Project Based Learning (PjBL)</h3>
+        <p>Project Based Learning (PjBL) adalah model pembelajaran yang menempatkan mahasiswa sebagai pelaku aktif dalam menyelesaikan suatu proyek nyata secara berkelompok. Melalui PjBL, mahasiswa dilatih untuk mengidentifikasi permasalahan, melakukan studi literatur, merancang metode penyelesaian, serta menyampaikan hasil kerja dalam bentuk laporan yang sistematis. Model ini relevan digunakan untuk mengkaji isu-isu kontemporer di bidang teknologi informasi, termasuk isu keterkaitan antara kecerdasan buatan dan kesejahteraan pengembang perangkat lunak, karena menuntut mahasiswa untuk menghubungkan teori dengan fenomena aktual di lapangan.</p>
+      </div>
+
+      <div class="doc-subsection" id="s2-2" data-toc-target>
+        <h3>2.2 Large Language Model (LLM)</h3>
+        <p>Large language model (LLM) adalah model kecerdasan buatan berbasis arsitektur transformer yang dilatih menggunakan volume data teks berskala besar sehingga mampu memahami dan menghasilkan bahasa alami maupun kode program. Dalam beberapa tahun terakhir, kemampuan LLM berkembang pesat, tidak hanya untuk menghasilkan teks, tetapi juga untuk melakukan penalaran teknis, termasuk analisis kode sumber guna menemukan potensi kerentanan keamanan. Penelitian awal oleh Project Zero pada tahun 2024 menunjukkan bahwa LLM mampu mengidentifikasi masalah keamanan nyata, meskipun pada saat itu masih memerlukan banyak bantuan struktural (scaffolding) agar dapat bekerja efektif pada permasalahan uji berskala kecil.</p>
+        <p>Perkembangan lebih lanjut menunjukkan bahwa model-model generasi terbaru mampu menemukan kerentanan pada perangkat lunak dunia nyata, termasuk kernel Linux, dengan bantuan struktural yang jauh lebih sederhana dibandingkan pendekatan sebelumnya. Kemajuan ini menandai pergeseran penting: kemampuan menemukan celah keamanan berskala besar yang sebelumnya hanya dimiliki oleh tim peneliti keamanan profesional kini dapat diakses secara lebih luas.</p>
+      </div>
+
+      <div class="doc-subsection" id="s2-3" data-toc-target>
+        <h3>2.3 Kesehatan Mental Kerja pada Developer</h3>
+        <p>Kesehatan mental kerja mengacu pada kondisi psikologis seseorang dalam menjalankan tanggung jawab pekerjaannya, yang dapat dipengaruhi oleh beban kerja, tekanan waktu, rasa tanggung jawab, serta dukungan yang diterima dari lingkungan kerja atau komunitas. Pada konteks pengembangan perangkat lunak open source, banyak maintainer bekerja secara sukarela atau dengan dukungan finansial terbatas, sehingga peningkatan beban kerja yang mendadak berpotensi menimbulkan tekanan psikologis yang signifikan. Indikator umum dari tekanan tersebut antara lain rasa kewalahan menghadapi volume pekerjaan, kelelahan akibat tuntutan yang terus-menerus, serta rasa tanggung jawab moral yang tinggi terhadap pengguna perangkat lunak yang dikelolanya.</p>
+      </div>
+
+      <div class="doc-subsection" id="s2-4" data-toc-target>
+        <h3>2.4 Penggunaan LLM dalam Analisis Keamanan Perangkat Lunak Open Source</h3>
+        <p>Penggunaan LLM untuk menemukan kerentanan keamanan umumnya dilakukan dengan memberikan potongan kode sumber kepada model beserta instruksi (prompt) untuk mengidentifikasi celah keamanan yang mungkin ada. Pendekatan ini dapat dilakukan secara otomatis dan berskala besar, misalnya dengan menjalankan proses pemindaian terhadap seluruh berkas dalam suatu basis kode secara berurutan. Hasil dari proses tersebut kemudian perlu diverifikasi oleh manusia, karena model masih dapat menghasilkan kesimpulan yang tidak akurat, sehingga peninjauan manual tetap menjadi tahapan penting dalam alur kerja keamanan perangkat lunak.</p>
+        <p>Beberapa organisasi teknologi telah mengembangkan inisiatif kolaboratif untuk mendukung proyek open source dalam menghadapi perubahan ini, salah satunya berupa kerja sama antara komunitas perangkat lunak bebas dengan perusahaan pengembang LLM guna menyediakan akses ke model mutakhir bagi keperluan tinjauan keamanan. Inisiatif semacam ini bertujuan mempercepat identifikasi kerentanan sekaligus membantu meringankan beban kerja tim keamanan proyek open source.</p>
+      </div>
+
+      <div class="doc-subsection" id="s2-5" data-toc-target>
+        <h3>2.5 Kajian Kasus: curl dan Kernel Linux</h3>
+        <p>Proyek curl merupakan salah satu pustaka transfer data yang paling banyak digunakan di dunia, tertanam pada hampir setiap perangkat yang terhubung ke internet. Sebagai maintainer utama, Daniel Stenberg secara rutin menangani laporan keamanan yang masuk. Sejak awal tahun 2026, volume laporan bermutu tinggi yang dihasilkan dengan bantuan LLM meningkat signifikan, hingga mencatatkan rekor jumlah kerentanan terkonfirmasi dalam satu siklus rilis. Kondisi ini menimbulkan tekanan kerja yang oleh Stenberg sendiri digambarkan sebagai belum pernah dialami sebelumnya dalam sejarah proyek tersebut.</p>
+        <p>Fenomena serupa turut terjadi pada proyek kernel Linux. Data jumlah pengungkapan CVE menunjukkan tren peningkatan tajam pada awal tahun 2026, yang oleh berbagai pihak di komunitas dikaitkan dengan meningkatnya penggunaan LLM untuk pemindaian kerentanan berskala besar. Peningkatan ini mendorong tim keamanan kernel untuk menambah jumlah anggota guna menangani lonjakan laporan yang harus ditriase dan ditindaklanjuti.</p>
+
+        <div class="doc-table-wrap">
+          <table class="doc-table">
+            <thead>
+              <tr><th>Aspek</th><th>Deteksi Manual</th><th>Deteksi Berbasis LLM</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Kecepatan analisis</td><td>Relatif lambat, tergantung jumlah reviewer</td><td>Sangat cepat, dapat memindai banyak berkas sekaligus</td></tr>
+              <tr><td>Cakupan kode</td><td>Terbatas pada kapasitas tim</td><td>Dapat mencakup seluruh basis kode secara berulang</td></tr>
+              <tr><td>Tingkat akurasi</td><td>Tinggi, namun bergantung keahlian reviewer</td><td>Bervariasi; berpotensi menghasilkan kesimpulan keliru</td></tr>
+              <tr><td>Beban verifikasi</td><td>Sebanding dengan jumlah laporan yang terbatas</td><td>Meningkat signifikan akibat volume laporan yang tinggi</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="doc-caption"><b>Tabel 2.1</b> &mdash; Perbandingan Pendekatan Deteksi Kerentanan Manual dan Berbasis LLM</div>
+      </div>
+    </section>
+
+    <!-- BAB III -->
+    <section class="doc-section" id="bab3" data-toc-target>
+      <h2>BAB III &mdash; Metode Perencanaan</h2>
+      <p>Penyusunan Tugas Project Based Learning ini dilakukan melalui beberapa tahapan yang tersusun secara sistematis, mulai dari identifikasi topik hingga penyusunan laporan akhir. Secara umum, tahapan tersebut digambarkan dalam diagram alur berikut.</p>
+
+      <div class="flow">
+        <div class="flow-step"><span class="tag2">01</span><span class="desc">Identifikasi topik dan rumusan masalah &mdash; menetapkan fokus kajian pada dampak AI/LLM terhadap kesehatan mental developer open source</span></div>
+        <div class="flow-step"><span class="tag2">02</span><span class="desc">Studi literatur &mdash; menelaah artikel &ldquo;Stenberg: The pressure&rdquo; dan &ldquo;A flood of useful security reports&rdquo; (LWN.net) beserta sumber pendukung</span></div>
+        <div class="flow-step"><span class="tag2">03</span><span class="desc">Pengumpulan data primer &mdash; kutipan maintainer, diskusi komunitas, statistik CVE</span></div>
+        <div class="flow-step"><span class="tag2">04</span><span class="desc">Analisis dampak &mdash; menghubungkan data dengan indikator beban kerja dan kesehatan mental</span></div>
+        <div class="flow-step"><span class="tag2">05</span><span class="desc">Perumusan pembahasan dan simpulan</span></div>
+        <div class="flow-step"><span class="tag2">06</span><span class="desc">Penyusunan laporan Project Based Learning secara utuh</span></div>
+      </div>
+      <div class="doc-caption"><b>Gambar 3.1</b> &mdash; Diagram Alur Umum Metode Perencanaan</div>
+
+      <p>Tahap pertama adalah identifikasi topik dan rumusan masalah, yaitu menetapkan fokus kajian pada dampak penggunaan AI/LLM terhadap kesehatan mental developer proyek open source. Tahap kedua adalah studi literatur, yang dilakukan dengan menelaah artikel &ldquo;Stenberg: The pressure&rdquo; dan &ldquo;A flood of useful security reports&rdquo; yang dipublikasikan oleh LWN.net, beserta sumber pendukung lain yang relevan mengenai perkembangan LLM dalam bidang keamanan perangkat lunak.</p>
+      <p>Tahap ketiga adalah pengumpulan data primer, yang mencakup kutipan pernyataan maintainer, hasil diskusi komunitas pada kolom komentar artikel, serta data kuantitatif berupa jumlah pengungkapan CVE pada periode tertentu. Tahap keempat adalah analisis dampak, yaitu proses menghubungkan data yang telah dikumpulkan dengan indikator beban kerja dan kesehatan mental.</p>
+
+      <div class="flow">
+        <div class="flow-step"><span class="tag2">A</span><span class="desc">Pisahkan data kualitatif (pernyataan maintainer) &amp; kuantitatif (jumlah laporan/CVE)</span></div>
+        <div class="flow-step"><span class="tag2">B</span><span class="desc">Kelompokkan ke tema: volume laporan, kualitas laporan LLM, beban triase, tekanan tanggung jawab, dukungan komunitas</span></div>
+        <div class="flow-step"><span class="tag2">C</span><span class="desc">Interpretasikan keterkaitan tema dengan indikator kesehatan mental kerja: stres, kelelahan, tekanan tanggung jawab</span></div>
+        <div class="flow-step"><span class="tag2">D</span><span class="desc">Rumuskan simpulan dan rekomendasi</span></div>
+      </div>
+      <div class="doc-caption"><b>Gambar 3.2</b> &mdash; Diagram Alur Spesifik Analisis Dampak</div>
+
+      <p>Tahap kelima adalah perumusan pembahasan dan simpulan, yang dilakukan dengan menyusun keterkaitan antara temuan data dan kerangka teori pada Bab II. Tahap terakhir adalah penyusunan laporan Project Based Learning secara utuh sesuai dengan sistematika yang telah ditetapkan.</p>
+    </section>
+
+    <!-- BAB IV -->
+    <section class="doc-section" id="bab4" data-toc-target>
+      <h2>BAB IV &mdash; Hasil dan Pembahasan</h2>
+
+      <div class="doc-subsection" id="s4-1" data-toc-target>
+        <h3>4.1 Gambaran Umum Fenomena</h3>
+        <p>Hasil studi literatur menunjukkan bahwa sejak awal tahun 2026, terjadi perubahan signifikan pada pola laporan keamanan yang diterima oleh proyek-proyek open source besar. Perubahan ini ditandai dengan meningkatnya kualitas laporan yang dihasilkan dengan bantuan LLM, yang sebelumnya dikenal sering menghasilkan laporan keliru atau tidak relevan.</p>
+        <div class="doc-quote">
+          Stenberg mulai menghabiskan waktu berjam-jam setiap hari untuk meninjau laporan keamanan berbasis LLM yang kualitasnya jauh lebih baik dari sebelumnya &mdash; berubah drastis hanya dalam waktu dua bulan sejak sebelumnya ia sempat mengeluhkan buruknya kualitas laporan tersebut.
+          <div class="who">&mdash; Daniel Stenberg, Maintainer Utama curl</div>
+        </div>
+      </div>
+
+      <div class="doc-subsection" id="s4-2" data-toc-target>
+        <h3>4.2 Peningkatan Volume dan Kualitas Laporan Kerentanan Berbasis LLM</h3>
+        <p>Peningkatan kualitas laporan keamanan berbasis LLM tidak hanya dialami oleh proyek curl. Greg Kroah-Hartman turut menyampaikan fenomena serupa kepada media pada sebuah konferensi teknologi, dan Willy Tarreau mengonfirmasi bahwa hal yang sama juga terjadi pada kernel Linux, sampai-sampai tim keamanan kernel harus menambah jumlah maintainer untuk menangani peningkatan volume laporan yang valid. Data yang dihimpun menunjukkan bahwa bulan Maret 2026 mencatatkan jumlah pengungkapan CVE tertinggi sepanjang sejarah pencatatan untuk seluruh kategori perangkat lunak, dengan 6.243 nomor CVE baru diterbitkan pada bulan tersebut.</p>
+        <p>Secara khusus untuk kernel Linux, tren peningkatan jumlah CVE pada awal tahun 2026 disajikan pada tabel dan grafik berikut.</p>
+
+        <div class="doc-table-wrap" style="max-width:420px;">
+          <table class="doc-table">
+            <thead><tr><th>Bulan</th><th>Jumlah CVE Kernel Linux</th></tr></thead>
+            <tbody>
+              <tr><td>Januari 2026</td><td>64</td></tr>
+              <tr><td>Februari 2026</td><td>191</td></tr>
+              <tr><td>Maret 2026</td><td>171</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="doc-caption"><b>Tabel 4.1</b> &mdash; Jumlah Pengungkapan CVE Kernel Linux Januari&ndash;Maret 2026</div>
+
+        <div class="chart" id="docChart">
+          <div class="bar-wrap"><div class="bar-val">64</div><div class="bar" data-h="29" style="height:0"></div><div class="bar-label">JAN<br>2026</div></div>
+          <div class="bar-wrap"><div class="bar-val">191</div><div class="bar peak" data-h="100" style="height:0"></div><div class="bar-label">FEB<br>2026</div></div>
+          <div class="bar-wrap"><div class="bar-val">171</div><div class="bar" data-h="89" style="height:0"></div><div class="bar-label">MAR<br>2026</div></div>
+        </div>
+        <div class="doc-caption"><b>Gambar 4.1</b> &mdash; Grafik Jumlah Pengungkapan CVE Kernel Linux</div>
+
+        <p>Data pada Tabel 4.1 menunjukkan lonjakan jumlah CVE kernel Linux dari 64 pada bulan Januari menjadi 191 pada bulan Februari, sebelum sedikit menurun menjadi 171 pada bulan Maret 2026. Salah satu faktor yang diyakini mendorong peningkatan ini adalah eksperimen internal yang dilakukan oleh peneliti keamanan Anthropic, yang menunjukkan bahwa model LLM generasi terbaru mampu menemukan kerentanan pada perangkat lunak dunia nyata tanpa memerlukan banyak bantuan struktural. Salah satu tim peneliti bahkan dilaporkan memiliki lebih dari 500 potensi celah kernel yang dapat dieksploitasi dan sedang dalam proses peninjauan, yang masing-masing memerlukan tinjauan manusia untuk memastikan validitasnya sebelum ditindaklanjuti oleh tim keamanan kernel.</p>
+      </div>
+
+      <div class="doc-subsection" id="s4-3" data-toc-target>
+        <h3>4.3 Dampak terhadap Beban Kerja Maintainer</h3>
+        <p>Peningkatan volume laporan keamanan yang valid secara langsung berdampak pada beban kerja para maintainer. Pada proyek curl, Daniel Stenberg mengungkapkan bahwa timnya menghadapi tekanan yang belum pernah dialami sebelumnya, berupa longsoran pekerjaan prioritas tinggi yang mengesampingkan seluruh pekerjaan lain dalam proyek, dan menyebutnya sebagai tekanan yang pada dasarnya bersifat mental.</p>
+        <div class="doc-quote">
+          Meskipun secara teknis tim dapat saja mengabaikan laporan-laporan tersebut, mereka merasa memiliki tanggung jawab dan hati nurani serta kebanggaan atas pekerjaan mereka, sehingga merasa terdorong untuk memperbaiki setiap masalah keamanan pada perangkat lunak yang telah mereka bantu distribusikan ke hampir seluruh perangkat di dunia.
+          <div class="who">&mdash; Daniel Stenberg, Maintainer Utama curl</div>
+        </div>
+        <p>Skala peningkatan beban kerja ini tercermin dari data yang diungkapkan Stenberg, yaitu dengan separuh siklus rilis tersisa, tim curl telah memiliki dua belas kerentanan terkonfirmasi yang menunggu pengumuman CVE, sebuah rekor baru bagi proyek tersebut, yang diperkirakan akan membawa total CVE curl pada tahun 2026 mencapai setidaknya tiga puluh publikasi sebelum separuh tahun kalender berlalu. Pola tekanan yang sama turut dialami oleh tim keamanan kernel Linux, yang harus menambah personel untuk menyeimbangkan beban triase, verifikasi, dan penyusunan perbaikan atas laporan yang terus bertambah.</p>
+      </div>
+
+      <div class="doc-subsection" id="s4-4" data-toc-target>
+        <h3>4.4 Indikasi Dampak terhadap Kesehatan Mental</h3>
+        <p>Berdasarkan pernyataan langsung para maintainer, dapat diidentifikasi beberapa indikasi dampak psikologis yang muncul akibat lonjakan beban kerja tersebut. Pertama, terdapat indikasi tekanan tanggung jawab moral yang tinggi, di mana maintainer merasa berkewajiban menindaklanjuti setiap laporan valid meskipun jumlahnya jauh melebihi kapasitas kerja normal. Kedua, terdapat indikasi risiko kelelahan kerja (burnout) akibat alokasi waktu yang besar dan berkelanjutan untuk meninjau laporan keamanan, sebagaimana tercermin dari pengakuan Stenberg yang menghabiskan waktu berjam-jam setiap hari untuk aktivitas tersebut.</p>
+        <p>Ketiga, diskusi komunitas turut menyoroti kekhawatiran akan kesenjangan investasi terhadap pemeliharaan proyek open source yang menjadi fondasi infrastruktur digital global, yang selama ini sangat bergantung pada sejumlah kecil individu. Kekhawatiran ini relevan dengan konteks kesehatan mental kerja karena beban tanggung jawab yang tidak proporsional terhadap sumber daya yang tersedia merupakan salah satu faktor risiko utama tekanan psikologis pada pekerja, termasuk pada developer open source yang bekerja secara sukarela.</p>
+        <p>Keempat, terdapat pula sisi positif yang teridentifikasi dari data, yaitu bentuk dukungan dan apresiasi komunitas kepada maintainer, yang berpotensi menjadi faktor pelindung terhadap dampak psikologis negatif. Berbagai pihak dalam diskusi komunitas menyampaikan ucapan terima kasih secara terbuka kepada Daniel Stenberg atas dedikasinya memelihara proyek curl selama bertahun-tahun, yang menunjukkan adanya modal sosial yang dapat menjadi penopang kesejahteraan psikologis maintainer di tengah tekanan kerja yang meningkat.</p>
+
+        <div class="doc-table-wrap">
+          <table class="doc-table">
+            <thead><tr><th>Indikasi Dampak</th><th>Deskripsi</th></tr></thead>
+            <tbody>
+              <tr><td>Tekanan tanggung jawab</td><td>Perasaan wajib menindaklanjuti seluruh laporan valid meskipun beban kerja melampaui kapasitas normal</td></tr>
+              <tr><td>Risiko kelelahan kerja</td><td>Alokasi waktu berjam-jam per hari secara berkelanjutan untuk meninjau laporan keamanan</td></tr>
+              <tr><td>Beban tidak proporsional</td><td>Ketimpangan antara skala tanggung jawab proyek dan jumlah sumber daya manusia yang tersedia</td></tr>
+              <tr><td>Dukungan komunitas</td><td>Apresiasi terbuka dari komunitas sebagai faktor pelindung terhadap tekanan psikologis</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="doc-caption"><b>Tabel 4.2</b> &mdash; Ringkasan Indikasi Dampak terhadap Kesehatan Mental Maintainer</div>
+      </div>
+
+      <div class="doc-subsection" id="s4-5" data-toc-target>
+        <h3>4.5 Respons Komunitas dan Upaya Mitigasi</h3>
+        <p>Sebagai respons terhadap fenomena ini, sejumlah upaya mitigasi mulai dikembangkan oleh komunitas dan industri. Salah satunya adalah kolaborasi antara Linux Foundation dan sejumlah perusahaan teknologi untuk menyediakan akses model LLM mutakhir kepada developer open source guna mendukung proses tinjauan keamanan, dengan tujuan mempercepat identifikasi kerentanan sekaligus meringankan beban kerja tim keamanan. Selain itu, sebagian pihak dalam komunitas turut mengusulkan langkah teknis seperti penyusunan mekanisme verifikasi otomatis untuk memvalidasi laporan sebelum diteruskan ke maintainer manusia, sehingga dapat menyaring laporan yang kurang relevan sebelum menambah beban tinjauan manual.</p>
+        <p>Meskipun demikian, para pengamat turut mengingatkan bahwa dukungan pendanaan saja tidak cukup untuk menyelesaikan persoalan ini, karena peningkatan jumlah laporan keamanan tetap berarti bertambahnya beban kerja yang harus dipikul oleh maintainer yang sudah bekerja dengan kapasitas penuh. Hal ini menunjukkan bahwa penyelesaian yang berkelanjutan memerlukan kombinasi antara dukungan teknologi, dukungan pendanaan, serta perhatian terhadap kesejahteraan psikologis para pengembang sebagai bagian yang tidak terpisahkan dari strategi keberlanjutan proyek open source.</p>
+      </div>
+    </section>
+
+    <!-- BAB V -->
+    <section class="doc-section" id="bab5" data-toc-target>
+      <h2>BAB V &mdash; Penutup</h2>
+
+      <div class="doc-subsection" id="s5-1" data-toc-target>
+        <h3>5.1 Simpulan</h3>
+        <p>Berdasarkan hasil kajian yang telah dipaparkan pada bab sebelumnya, dapat disimpulkan beberapa hal sebagai berikut.</p>
+        <ol class="num-list">
+          <li>Teknologi AI/LLM telah mengalami perkembangan signifikan dalam kemampuannya mendeteksi kerentanan keamanan pada perangkat lunak open source, ditandai dengan peningkatan kualitas laporan yang dihasilkan dan berkurangnya kebutuhan akan bantuan struktural yang rumit.</li>
+          <li>Peningkatan volume dan kualitas laporan keamanan berbasis LLM menyebabkan lonjakan beban kerja yang signifikan bagi maintainer proyek open source, sebagaimana tercermin pada kasus curl dan kernel Linux, yang bahkan mendorong penambahan personel tim keamanan.</li>
+          <li>Terdapat indikasi dampak terhadap kesehatan mental developer berupa tekanan tanggung jawab moral yang tinggi, risiko kelelahan kerja akibat alokasi waktu yang besar dan berkelanjutan, serta ketimpangan antara skala tanggung jawab dan sumber daya yang tersedia, meskipun dukungan dan apresiasi komunitas turut berperan sebagai faktor pelindung.</li>
+          <li>Sejumlah upaya mitigasi mulai dikembangkan oleh komunitas dan industri, seperti kolaborasi penyediaan akses model LLM mutakhir untuk tinjauan keamanan, namun upaya tersebut perlu diiringi dengan perhatian yang lebih besar terhadap keberlanjutan kesejahteraan psikologis para maintainer.</li>
+        </ol>
+      </div>
+
+      <div class="doc-subsection" id="s5-2" data-toc-target>
+        <h3>5.2 Saran</h3>
+        <p>Berdasarkan simpulan di atas, penulis mengajukan beberapa saran sebagai berikut.</p>
+        <ol class="num-list">
+          <li>Proyek open source berskala besar disarankan untuk mengembangkan mekanisme triase otomatis guna menyaring laporan keamanan berbasis LLM sebelum diteruskan ke tahap tinjauan manual, sehingga beban kerja maintainer dapat dikelola dengan lebih efektif.</li>
+          <li>Organisasi maupun yayasan pendukung perangkat lunak open source disarankan untuk memperluas dukungan pendanaan bagi maintainer, tidak hanya dalam bentuk akses teknologi, tetapi juga dukungan sumber daya manusia tambahan dan program kesejahteraan psikologis.</li>
+          <li>Komunitas pengguna perangkat lunak open source disarankan untuk terus memberikan apresiasi dan dukungan moral kepada maintainer, mengingat faktor dukungan sosial terbukti berperan penting dalam menjaga keberlanjutan kontribusi dan kesejahteraan psikologis mereka.</li>
+          <li>Penelitian atau kajian lanjutan disarankan untuk mengumpulkan data secara lebih sistematis, misalnya melalui survei atau wawancara langsung kepada maintainer proyek open source, guna memperoleh gambaran yang lebih komprehensif mengenai dampak psikologis dari perkembangan teknologi AI/LLM di bidang keamanan perangkat lunak.</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- DAFTAR PUSTAKA -->
+    <section class="doc-section" id="pustaka" data-toc-target>
+      <h2>Daftar Pustaka</h2>
+      <div class="ref-item">Alden, Daroc, 2026, A Flood of Useful Security Reports, LWN.net, <a href="https://lwn.net/Articles/1066581/" target="_blank" rel="noopener">https://lwn.net/Articles/1066581/</a> (diakses pada 9 Juli 2026 pukul 09.00 WIB).</div>
+      <div class="ref-item">Corbet, Jonathan, 2026, Stenberg: The Pressure, LWN.net, <a href="https://lwn.net/Articles/1074449/" target="_blank" rel="noopener">https://lwn.net/Articles/1074449/</a> (diakses pada 9 Juli 2026 pukul 09.00 WIB).</div>
+      <div class="ref-item">CVEdb, 2026, CVE Statistics by Year, <a href="https://cvedb.github.io/years.html" target="_blank" rel="noopener">https://cvedb.github.io/years.html</a> (diakses pada 9 Juli 2026 pukul 09.15 WIB).</div>
+      <div class="ref-item">Linux Foundation, 2026, Project Glasswing Gives Maintainers Advanced AI to Secure Open Source, <a href="https://www.linuxfoundation.org/blog/project-glasswing-gives-maintainers-advanced-ai-to-secure-open-source" target="_blank" rel="noopener">linuxfoundation.org/blog/project-glasswing</a> (diakses pada 9 Juli 2026 pukul 09.20 WIB).</div>
+      <div class="ref-item">Project Zero, 2024, Naptime: Evaluating Offensive Security Capabilities of Large Language Models, <a href="https://projectzero.google/2024/06/project-naptime.html" target="_blank" rel="noopener">projectzero.google/2024/06/project-naptime.html</a> (diakses pada 9 Juli 2026 pukul 09.25 WIB).</div>
+    </section>
+
+    <!-- LAMPIRAN -->
+    <section class="doc-section" id="lampiran" data-toc-target>
+      <h2>Lampiran</h2>
+
+      <div class="lamp-block">
+        <h4>Lampiran 1 &middot; Daftar Sumber Kajian Utama</h4>
+        <p style="margin-bottom:.8vh;">1. Corbet, Jonathan. &ldquo;Stenberg: The Pressure.&rdquo; LWN.net, dipublikasikan pada 26 Mei 2026. Tautan: <a href="https://lwn.net/Articles/1074449/" style="color:var(--gold)" target="_blank" rel="noopener">lwn.net/Articles/1074449</a></p>
+        <p>2. Alden, Daroc. &ldquo;A Flood of Useful Security Reports.&rdquo; LWN.net, dipublikasikan pada 9 April 2026. Tautan: <a href="https://lwn.net/Articles/1066581/" style="color:var(--gold)" target="_blank" rel="noopener">lwn.net/Articles/1066581</a></p>
+      </div>
+
+      <div class="lamp-block">
+        <h4>Lampiran 2 &middot; Ringkasan Data Kuantitatif CVE Kernel Linux</h4>
+        <p style="margin-bottom:1.6vh;">Sumber: CVEdb (2026), sebagaimana dikutip dalam artikel &ldquo;A Flood of Useful Security Reports&rdquo; (LWN.net, 2026).</p>
+        <div class="doc-table-wrap" style="max-width:420px;">
+          <table class="doc-table">
+            <thead><tr><th>Bulan</th><th>Jumlah CVE Kernel Linux</th></tr></thead>
+            <tbody>
+              <tr><td>Januari 2026</td><td>64</td></tr>
+              <tr><td>Februari 2026</td><td>191</td></tr>
+              <tr><td>Maret 2026 (seluruh kategori: 6.243 CVE baru)</td><td>171</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <div class="doc-footer-nav">
+      <a href="#kata-pengantar">&#8593; Kembali ke atas</a>
+      <a href="index.html">Lihat presentasi ringkas &#8594;</a>
+    </div>
+
+  </article>
+</div>
+
+<div class="to-top" id="toTop" title="Kembali ke atas">&#8593;</div>
+
+<script src="document.js"></script>
+</body>
+</html>

@@ -1,0 +1,172 @@
+/* document.css — gaya khusus halaman dokumen lengkap.
+   Variabel warna & font mewarisi dari style.css (di-link bersamaan). */
+
+html, body{ height:auto; overflow:auto; }
+body.doc-body{
+  background:var(--bg);
+  padding-bottom: 12vh;
+}
+
+/* ---------- Top bar ---------- */
+.doc-topbar{
+  position:sticky; top:0; z-index:40;
+  display:flex; align-items:center; justify-content:space-between;
+  padding: 14px 4vw;
+  background:rgba(18,21,27,.88);
+  backdrop-filter: blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.doc-topbar .brand{
+  font-family:var(--mono); font-size:12.5px; color:var(--text-dim);
+  display:flex; align-items:center; gap:8px;
+}
+.doc-topbar .brand .sep{color:var(--gold-dim);}
+.back-link{
+  font-family:var(--mono); font-size:12.5px; color:var(--gold);
+  text-decoration:none; border:1px solid var(--gold-dim); border-radius:4px;
+  padding:6px 12px; transition:all .2s ease; white-space:nowrap;
+}
+.back-link:hover{ background:var(--gold); color:#12151b; }
+.toc-toggle{
+  display:none; background:transparent; border:1px solid var(--line); color:var(--text);
+  font-family:var(--mono); font-size:12px; padding:6px 10px; border-radius:4px; cursor:pointer;
+}
+
+/* ---------- Layout: sidebar + article ---------- */
+.doc-wrap{
+  display:grid; grid-template-columns: 260px 1fr;
+  max-width:1320px; margin:0 auto;
+  gap: 4vw;
+  padding: 5vh 4vw 0;
+}
+
+.toc{
+  position:sticky; top:74px; align-self:start;
+  max-height: calc(100vh - 100px); overflow-y:auto;
+  padding-right:12px;
+}
+.toc-title{
+  font-family:var(--mono); font-size:11px; letter-spacing:.12em; text-transform:uppercase;
+  color:var(--gold); margin-bottom:14px;
+}
+.toc a{
+  display:block; font-size:13px; color:var(--text-dim); text-decoration:none;
+  padding:6px 0 6px 12px; border-left:2px solid var(--line);
+  transition: all .15s ease; line-height:1.4;
+}
+.toc a.sub{ padding-left:22px; font-size:12.5px; }
+.toc a:hover{ color:var(--text); border-left-color:var(--gold-dim); }
+.toc a.active{ color:var(--gold); border-left-color:var(--gold); font-weight:600; }
+
+/* ---------- Article typography ---------- */
+.doc-article{ max-width: 78ch; padding-bottom:10vh; }
+
+.doc-hero{ margin-bottom:6vh; }
+.doc-hero .kicker{
+  font-family:var(--mono); font-size:12.5px; letter-spacing:.12em; text-transform:uppercase;
+  color:var(--rust); margin-bottom:14px;
+}
+.doc-hero h1{
+  font-family:var(--sans); font-weight:700; font-size:clamp(28px,4vw,46px);
+  line-height:1.12; color:var(--text); margin-bottom:18px; max-width:22ch;
+}
+.doc-hero .meta{
+  font-family:var(--mono); font-size:12.5px; color:var(--text-dim); line-height:2;
+}
+
+.doc-section{ margin-top:8vh; scroll-margin-top: 90px; }
+.doc-section h2{
+  font-family:var(--sans); font-weight:700; font-size:clamp(22px,2.6vw,30px);
+  color:var(--text); margin-bottom:2.6vh; padding-bottom:14px;
+  border-bottom:1px solid var(--line);
+}
+.doc-subsection{ margin-top:5vh; scroll-margin-top: 90px; }
+.doc-subsection h3{
+  font-family:var(--sans); font-weight:600; font-size:clamp(17px,1.8vw,21px);
+  color:var(--gold); margin-bottom:1.8vh;
+}
+
+.doc-article p{
+  font-size:15.5px; line-height:1.85; color:#d3d1c8; margin-bottom:1.8vh;
+  text-align:justify;
+}
+.doc-article p:first-of-type{ text-indent: 0; }
+
+.doc-article ol.num-list{ margin: 1.2vh 0 2.4vh; }
+.doc-article ol.num-list li{ font-size:15px; }
+
+.doc-quote{
+  border-left:3px solid var(--gold); padding:2px 0 2px 22px; margin: 3vh 0;
+  font-style:italic; color:var(--text); font-size:15.5px; line-height:1.7;
+}
+.doc-quote .who{ margin-top:10px; font-family:var(--mono); font-size:12px; color:var(--text-dim); font-style:normal; }
+
+/* ---------- Tables ---------- */
+.doc-table-wrap{ overflow-x:auto; margin: 2.4vh 0 1vh; }
+table.doc-table{
+  width:100%; border-collapse:collapse; font-size:14px;
+  background:var(--bg-panel); border:1px solid var(--line); border-radius:6px; overflow:hidden;
+}
+table.doc-table th{
+  background:#232a37; color:var(--gold); font-family:var(--mono); font-size:11.5px;
+  text-transform:uppercase; letter-spacing:.04em; text-align:left; padding:12px 16px;
+  border-bottom:1px solid var(--line);
+}
+table.doc-table td{
+  padding:12px 16px; border-bottom:1px solid var(--line); color:#d3d1c8; line-height:1.5;
+}
+table.doc-table tr:last-child td{ border-bottom:none; }
+.doc-caption{
+  font-family:var(--mono); font-size:12px; color:var(--text-dim); text-align:center;
+  margin-top:10px; margin-bottom: 3vh;
+}
+.doc-caption b{ color:var(--gold); font-weight:600; }
+
+/* ---------- Figure blocks reused (flow / chart) ---------- */
+.doc-article .flow{ margin: 2.4vh 0 0.6vh; max-width:none; }
+.doc-article .chart{ margin: 3vh auto 0.6vh; }
+
+/* ---------- References / Lampiran ---------- */
+.ref-item{
+  font-size:14.5px; color:#d3d1c8; line-height:1.7; margin-bottom:1.6vh;
+  padding-left:28px; text-indent:-28px;
+}
+.ref-item a{ color:var(--gold); text-decoration:none; word-break:break-all; }
+.ref-item a:hover{ text-decoration:underline; }
+
+.lamp-block{ margin-bottom:3vh; }
+.lamp-block h4{
+  font-family:var(--mono); font-style:italic; font-size:14px; color:var(--text);
+  border-bottom:1px dashed var(--line); padding-bottom:8px; margin-bottom:12px;
+}
+
+/* ---------- footer nav ---------- */
+.doc-footer-nav{
+  display:flex; justify-content:space-between; align-items:center;
+  margin-top:8vh; padding-top:3vh; border-top:1px solid var(--line);
+  font-family:var(--mono); font-size:12.5px; color:var(--text-dim);
+}
+.doc-footer-nav a{ color:var(--gold); text-decoration:none; }
+.doc-footer-nav a:hover{ text-decoration:underline; }
+
+.to-top{
+  position:fixed; bottom:28px; right:28px; z-index:40;
+  width:44px; height:44px; border-radius:50%;
+  background:var(--bg-panel); border:1px solid var(--line); color:var(--text-dim);
+  display:flex; align-items:center; justify-content:center; cursor:pointer;
+  opacity:0; pointer-events:none; transition: all .25s ease; font-size:16px;
+}
+.to-top.show{ opacity:1; pointer-events:auto; }
+.to-top:hover{ border-color:var(--gold); color:var(--gold); }
+
+/* ---------- responsive ---------- */
+@media (max-width: 980px){
+  .doc-wrap{ grid-template-columns: 1fr; }
+  .toc-toggle{ display:inline-block; }
+  .toc{
+    position:fixed; top:57px; left:0; right:0; bottom:0; z-index:35;
+    background:var(--bg); padding:24px 6vw; max-height:none;
+    transform:translateX(-100%); transition: transform .25s ease;
+  }
+  .toc.open{ transform:translateX(0); }
+}
