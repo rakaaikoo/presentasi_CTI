@@ -1,6 +1,6 @@
 # Dampak Penggunaan Teknologi AI/LLM terhadap Kesehatan Mental Developer Proyek Open Source
 
-Laporan Project Based Learning (PjBL) — Program Studi Teknik Informatika, Fakultas Teknologi Informasi, Universitas Teknologi Digital Indonesia (UTDI).
+Laporan Project Based Learning (PjBL) — Program Studi Informatika, Fakultas Teknologi Informasi, Universitas Teknologi Digital Indonesia (UTDI).
 
 Kajian ini membahas fenomena meningkatnya laporan kerentanan keamanan yang dihasilkan dengan bantuan *large language model* (LLM) pada proyek perangkat lunak open source, serta dampaknya terhadap beban kerja dan kesehatan mental para maintainer — dengan studi kasus proyek **curl** dan **kernel Linux**.
 
@@ -59,7 +59,7 @@ Unduh seluruh folder `presentasi/` (berisi `index.html`, `laporan.html`, `style.
 
 ## Mata Kuliah
 
-Cybersecurity dan Threat Intelligence — Project Based Learning (PjBL), Program Studi Teknik Informatika, UTDI, 2026.
+Cybersecurity dan Threat Intelligence — Project Based Learning (PjBL), Program Studi Informatika, UTDI, 2026.
 
 ## Lisensi
 
